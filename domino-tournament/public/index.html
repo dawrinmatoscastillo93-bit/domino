@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 Ranking Torneo Dominó - EN VIVO</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/firebase.js" defer></script>
+  <script type="module" src="js/public.js" defer></script>
+</head>
+ <img src="images/logo.png" alt="Logotipo de la empresa"
+      class="superior-izquierda">
+<body>
+  <div class="container">
+    <header>
+     
+      <h1>🏆 TORNEOS DE DOMINÓ DONA TRINA</h1>
+      <div class="tournament-info">
+        <span id="current-round">Ronda: Cargando...</span>
+        <span id="total-players">Jugadores: 0</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="leaderboard">
+        <h2>📊 RANKING EN VIVO</h2>
+        <div id="standings-list" class="standings-grid">
+          <!-- Rankings se cargan dinámicamente -->
+        </div>
+      </div>
+
+      <div class="current-matches">
+        <h3>🎯 MESAS ACTIVAS</h3>
+        <div id="current-matches-list">
+          <!-- Partidas actuales -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>Actualizado en tiempo real 🔥</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚙️ Admin - Torneo Dominó</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-screen" class="auth-container">
+    <div class="login-card">
+      <h1>🔐 Panel Administrador</h1>
+      <form id="login-form">
+        <input type="email" id="email" placeholder="" required>
+        <input type="password" id="password" placeholder="" required>
+        <button type="submit" class="btn-primary">Iniciar Sesión</button>
+      </form>
+      <p id="login-error" style="color: #e74c3c; margin-top: 15px;"></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="admin-dashboard" class="dashboard hidden">
+    <!-- Header -->
+    <header>
+      <h1>⚙️ Gestión Torneo Dominó</h1>
+      <div>
+        <span id="user-email" ></span>
+        <button id="logout-btn" class="btn-danger">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <!-- Configuración Torneo -->
+    <div class="panel">
+      <h2>⚙️ Configuración Torneo</h2>
+      <div class="tournament-setup">
+        <label>
+          <input type="radio" name="tournament-type-display" value="individual" checked> Individual</label>
+        <label>
+          <input type="radio" name="tournament-type-display" value="pareja" cheked> Parejas</label>
+        </label>
+      </div>
+          <p><strong>Tipo actual:</strong> <span</span>
+            <strong>Ronda:</strong> <span id="current-round">0</span></p>
+      <button id="generate-round" class="btn-primary">🚀 Generar Ronda</button>
+      <button id="reset-tournament" class="btn-danger">🔄 Resetear Torneo</button>
+    </div>
+
+    <!-- Jugadores / Parejas -->
+    <div class="panel">
+      <h2>agregar participantes</h2>
+          <div class="panel-controls">
+        <div id="individual-inputs">
+          <input type="text" id="new-player-name" placeholder="Nombre jugador">
+          <input type="text" id="new-player-team" placeholder="Equipo (opcional)">
+        </div class= "Panel">
+        <h1 >agregar pareja</h1>
+        <div id="pareja-inputs" class="hidden">
+          <input type="text" id="pareja-jugador1" placeholder="Jugador 1">
+          <input type="text" id="pareja-jugador2" placeholder="Jugador 2">
+          <input type="text" id="pareja-equipo" placeholder="Equipo (opcional)">
+        </div>
+        <button id="add-participante" class="btn-primary">➕ Agregar</button>
+      </div>
+      <div id="participantes-list" class="list-container"></div>
+    </div>
+  </div>
+  <script type="module" src="js/firebase.js"></script>
+  <script  type="module" src="js/admin.js"></script>
+</body>
+</html>

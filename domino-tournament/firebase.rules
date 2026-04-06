@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 🔥 ADMIN - Solo el usuario admin específico
+    match /admin/{document} {
+      allow read, write: if request.auth != null && 
+        request.auth.uid == document;
+    }
+    
+    // 👥 PLAYERS - Lectura pública (TV), escritura admin
+    match /players/{playerId} {
+      allow read: if true;                    // ✅ Todos pueden ver jugadores
+      allow create, update, delete: if request.auth != null;  // ✅ Solo logueados
+    }
+    
+    // 🏆 STANDINGS - Lectura pública (Ranking TV)
+    match /standings/{playerId} {
+      allow read: if true;                    // ✅ TV puede ver ranking
+      allow create, update, delete: if request.auth != null;  // ✅ Solo admin
+    }
+    
+    // 🪑 TABLES - Mesas actuales (lectura pública)
+    match /tables/{tableId} {
+      allow read: if true;                    // ✅ TV ve mesas activas
+      allow create, update, delete: if request.auth != null;  // ✅ Solo admin
+    }
+    
+    // ⚙️ TORNEYS - Configuración torneo
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // 📊 MATCHES - Historial (opcional)
+    match /matches/{matchId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
